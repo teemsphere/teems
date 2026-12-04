@@ -123,8 +123,9 @@ A user manual containing worked examples and benchmarks is maintained at <https:
 # Research impact statement
 
 `teems` has been available on CRAN since June 2026, with version 1.1.0 released in November 2026.
-Approximately 2,000 downloads have been logged to date.
+Over 2,000 downloads have been logged to date.
 A precursor to the package was used to carry out the recursive-dynamic land-use and Shared Socioeconomic Pathway simulations within the first author's doctoral work [@Cantele2023].
+The package is currently employed in macro-economic Multimodel Intercomparison Project workflows.
 `teems` has been presented to modeling and policy audiences at the International Conference on Computing in Economics and Finance, the Australian Agricultural and Resource Economics Society conference, CSIRO, the Centre of Excellence for Biosecurity Risk Analysis, the Australian Treasury, the University of Minnesota, and the Centre of Policy Studies at Victoria University.
 
 # AI usage disclosure

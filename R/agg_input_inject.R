@@ -30,7 +30,9 @@
         call = call
       )
     }
-    data.table::setnames(input, new = c(ls_upper, "Value"))
+    col_names <- ls_upper
+    col_names[duplicated(col_names)] <- paste0(col_names[duplicated(col_names)], ".1")
+    data.table::setnames(input, new = c(col_names, "Value"))
 
     if (header %in% names(.data)) {
       classes <- class(purrr::pluck(.data, header))

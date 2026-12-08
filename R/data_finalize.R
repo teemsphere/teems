@@ -78,6 +78,13 @@
         call = call
       )
     }
+    dup_col <- unique(colnames(dt)[duplicated(colnames(dt))])
+    if (length(dup_col) > 0L) {
+      .cli_action(deploy_err$dup_data_col,
+        action = "abort",
+        call = call
+      )
+    }
     if (colnames(dt) %!=% "Value") {
       dt_col <- gsub("\\.[0-9]+", "", colnames(dt))
       dt_sets <- with(sets$ele, mget(dt_col[!dt_col %in% "Value"]))

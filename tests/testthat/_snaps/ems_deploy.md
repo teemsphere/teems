@@ -55,3 +55,7 @@
 
     x 7 tuples in the provided input file for "SAVE" were missing: 1: chn 1, 2: chn 2, 3: row 1, 4: row 2, 5: usa 0, 6: usa 1, and 7: usa 2.
 
+# a data table with duplicated column names aborts before it is written
+
+    x DUPH has duplicated column name "REG"; its values cannot be ordered by set.
+

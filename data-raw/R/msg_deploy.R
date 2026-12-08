@@ -46,6 +46,8 @@ build_deploy_err <- function() {
     missing_tsteps = "{.arg time_steps} required for intertemporal models. See {.fun teems::ems_data}.",
     # test-ems_deploy.R: "ems_deploy errors when set-calculated number of entries does not match a finalized data header"
     data_set_mismatch = "{.field {class(dt)[1]}} has {.val {nrow(dt)}} entries; {.val {expected}} expected.",
+    # test-ems_deploy.R: "a data table with duplicated column names aborts before it is written"
+    dup_data_col = "{.field {class(dt)[1]}} has duplicated column name{?s} {.val {dup_col}}; its values cannot be ordered by set.",
     # test-ems_deploy.R: "an unlabelled header is dimensioned from its reading coefficient"
     unlabelled_header = c(
       "Header {.val {header}} carries no set labels and its {.val {n_values}} value{?s} (shape {file_shape}) do not fit coefficient {.field {coeff}}, declared over {decl_dims}.",

@@ -386,6 +386,42 @@ test_that("ems_deploy errors when aggregated inputs are incomplete", {
   expect_snapshot_error(ems_deploy(mod_data, model))
 })
 
+test_that("an injected coefficient with a repeated set is written in set order", {
+  nest_temp("deploy_inject_base", write_dir)
+  base_cmf <- ems_deploy(dat, model)
+  base_file <- file.path(dirname(base_cmf), "GTAPDATA.txt")
+
+  set.seed(42)
+  VTMFSD <- data.table::copy(dat$VTWR)
+  expect_identical(colnames(VTMFSD), c("MARG", "COMM", "REG", "REG.1", "Value"))
+  VTMFSD <- VTMFSD[, list(ALLTIMEt = c(0L, 1L, 2L), Value), by = c("MARG", "COMM", "REG", "REG.1")]
+  data.table::setnames(VTMFSD, c("MARGm", "COMMc", "REGs", "REGd", "ALLTIMEt", "Value"))
+  VTMFSD <- as.data.frame(VTMFSD[sample(.N)])
+
+  inject_model <- ems_model(model_file, closure_file, ignore_condense = TRUE, VTMFSD = VTMFSD)
+  nest_temp("deploy_inject_repeated", write_dir)
+  inject_cmf <- ems_deploy(dat, inject_model)
+  inject_file <- file.path(dirname(inject_cmf), "GTAPDATA.txt")
+
+  expect_identical(readLines(inject_file), readLines(base_file))
+})
+
+test_that("a data table with duplicated column names aborts before it is written", {
+  dup <- data.table::data.table(
+    REG = c("a", "a", "b", "b"),
+    REG = c("a", "b", "a", "b"),
+    Value = 1:4
+  )
+  class(dup) <- c("DUPH", "dat", class(dup))
+  dup_model <- tibble::tibble(
+    type = "Coefficient", name = "DUPC", header = "DUPH", file = "GTAPDATA",
+    ls_upper_idx = list(c("REG", "REG"))
+  )
+  dup_sets <- tibble::tibble(name = "REG", ele = list(REG = c("a", "b")))
+  attr(dup_sets, "intertemporal") <- FALSE
+  expect_snapshot_error(.finalize_data(list(DUPH = dup), dup_sets, dup_model, call = NULL, model_call = NULL))
+})
+
 test_that("ems_deploy without a shock announces the null shock", {
   nest_temp("null_shock", write_dir)
   ems_option_set(verbose = TRUE)

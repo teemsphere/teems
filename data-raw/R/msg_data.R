@@ -58,22 +58,22 @@ build_data_err <- function(layer_spec) {
     partial_inputs = "{.arg par_input} and {.arg set_input} must be given together or both left {.code NULL} (single-file route).",
     # test-GTAP_convert.R: "GTAP_convert GTAP-AEZ target rejects the v6-format layer (v10a AEZ)"
     aez_v6_format = c(
-      "The {.val GTAP-AEZ} target prepares the GTAPv7-format AEZ layer (GTAP 11/12 AEZ databases); the input is in the v6.2 format.",
-      "The v6-format AEZ layer (GTAP 10a) carries different headers (ESBL, ETL1-3, ETA, YD01, YDEL over LAND_COMM/ENDWL_COMM/PROD_COMM) and is not supported."
+      "The {.val GTAP-AEZ} target prepares the GTAPv7-format AEZ layer (GTAP 11 or newer); the input is in the v6.2 format.",
+      "The v6-format AEZ layer (GTAP 10 or older) carries different headers (ESBL, ETL1-3, ETA, YD01, YDEL over LAND_COMM/ENDWL_COMM/PROD_COMM) and is not supported."
     ),
     # test-GTAP_convert.R: "GTAP-AEZ preparation"
     aez_incomplete = layer_incomplete("aez"),
     # test-GTAP_convert.R: "GTAP_convert GTAP-E and GTAP-EP targets reject a v6-format database"
     e_v6_format = c(
-      "The {.val GTAP-E} target prepares the GTAPv7-format GTAP-E layer (GTAP 11c/12a E databases); the input is in the v6.2 format.",
-      "The v6-format GTAP-E layer (GTAP 10a) carries different headers and is not supported."
+      "The {.val GTAP-E} target prepares the GTAPv7-format GTAP-E layer (GTAP 11 or newer); the input is in the v6.2 format.",
+      "The v6-format GTAP-E layer (GTAP 10 or older) carries different headers and is not supported."
     ),
     # test-layer_prepare.R: "GTAP-E preparation on a synthetic layer"
     e_incomplete = layer_incomplete("e"),
     # test-GTAP_convert.R: "GTAP_convert GTAP-E and GTAP-EP targets reject a v6-format database"
     ep_v6_format = c(
-      "The {.val GTAP-EP} target prepares the GTAPv7-format GTAP-Power layer (GTAP 11c/12a Power databases); the input is in the v6.2 format.",
-      "The v6-format GTAP-Power layer (GTAP 10a) carries different headers and is not supported."
+      "The {.val GTAP-EP} target prepares the GTAPv7-format GTAP-Power layer (GTAP 11 or newer); the input is in the v6.2 format.",
+      "The v6-format GTAP-Power layer (GTAP 10 or older) carries different headers and is not supported."
     ),
     # test-layer_prepare.R: "GTAP-EP preparation on a synthetic layer"
     ep_incomplete = layer_incomplete("ep"),

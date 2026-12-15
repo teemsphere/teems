@@ -28,11 +28,11 @@ or preparation.
 the v6.2 or v7 data format. Version conversion applies to
 the standard GTAP database only.
 \item \code{"GTAP-AEZ"}, \code{"GTAP-E"} or \code{"GTAP-EP"}: prepares a v7-format
-GTAP-AEZ, GTAP-E (12a) or GTAP-Power (12a) database for the
-corresponding model, adding the sets and parameters the
-model reads that the database does not ship. These targets
-do not convert between data formats: a v6-format database
-(the GTAP 10a layers) is refused. \code{\link[=ems_data]{ems_data()}} applies the
+GTAP-AEZ, GTAP-E or GTAP-Power database (GTAP 11 or newer)
+for the corresponding model, adding the sets and parameters
+the model reads that the database does not ship. These
+targets do not convert between data formats: a v6-format
+database (GTAP 10 or older) is refused. \code{\link[=ems_data]{ems_data()}} applies the
 same preparation on its own when it detects one of these
 databases.
 }}

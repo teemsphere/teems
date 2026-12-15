@@ -48,7 +48,7 @@
   if (grepl("took the Zerodivide default", line, fixed = TRUE)) {
     return(FALSE)
   }
-  if (grepl("^(Prepare|LU|Update|Last Update) time |^One step solution |^memory: |^Maximum residual ratio |^postsim: |^inmemory: |^Statement order: |^  judged zero ", line)) {
+  if (grepl("^(Prepare|LU|Update|Last Update) time |^One step solution |^memory: |^Maximum residual ratio |^postsim: |^inmemory: |^Statement order: |^Levels equations|^  judged zero ", line)) {
     return(FALSE)
   }
   if (verbosity == 0L) {

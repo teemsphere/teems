@@ -146,3 +146,17 @@ test_that("the relay returns the exit status and the filtered console", {
   expect_identical(status, 3L)
   expect_identical(out, character(0))
 })
+
+test_that("the levels-equation figures stay in the log below verbosity 2; the warning is shown", {
+  levels_log <- c(
+    "Levels equations at the initial data: the sum of |LHS - RHS| over 13 element(s) of 13 equation(s) is 5.000000e+01, 2.432e-02 relative to the sides; the largest relative difference is 5.000e-01, in e_ky (LHS - RHS = -5.000000e+01)",
+    "Levels equations: 1 equation(s) too long to check are left out of these figures",
+    "Warning: the initial data do not satisfy 1 levels equation(s) (1 element(s) where LHS and RHS differ by more than 0.0001 of their size; the largest is e_ky, LHS - RHS = -5.000000e+01, 5.000e-01 of its sides). The solution method assumes every levels equation holds at the initial data, so the results may be wrong: check the equation and the data it reads",
+    "Levels equations at the updated data: LHS = RHS in all 13 element(s) of 13 equation(s)"
+  )
+  for (verbosity in 0:1) {
+    shown <- .solver_console_lines(levels_log, .solver_console_state(), verbosity)
+    expect_identical(shown, levels_log[3])
+  }
+  expect_identical(.solver_console_lines(levels_log, .solver_console_state(), 2L), levels_log)
+})

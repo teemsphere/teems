@@ -5,7 +5,7 @@ skip_if(!all(nzchar(Sys.getenv(c("GTAP10A_dat", "GTAP11c_dat", "GTAP12_dat")))),
 # database: the GTAPv7-format models (GTAPv7, GTAP-RE) on v11 and v12
 # natively and on v10 converted up; GTAPv6 on v10 natively and on v11
 # and v12 converted down; the layer models (GTAP-AEZ, GTAP-E, GTAP-EP)
-# on their own 12a databases, prepared by ems_data() on load.
+# on their own 12b databases, prepared by ems_data() on load.
 ems_option_set(verbose = FALSE)
 withr::defer(ems_option_reset(), teardown_env())
 
@@ -30,17 +30,17 @@ db_inputs <- list(
     dat = Sys.getenv("GTAP12_dat"), par = Sys.getenv("GTAP12_par"),
     set = Sys.getenv("GTAP12_set"), format = "GTAPv7", year = 2023
   ),
-  # the GTAP-AEZ database (v12a AEZ), for the GTAP-AEZ model only
+  # the GTAP-AEZ database (v12b AEZ), for the GTAP-AEZ model only
   aez = list(
     dat = Sys.getenv("GTAP12AEZ_dat"), par = Sys.getenv("GTAP12AEZ_par"),
     set = Sys.getenv("GTAP12AEZ_set"), format = "GTAPv7", year = 2017
   ),
-  # the GTAP-E database (v12a E), for the GTAP-E model only
+  # the GTAP-E database (v12b E), for the GTAP-E model only
   e = list(
     dat = Sys.getenv("GTAP12E_dat"), par = Sys.getenv("GTAP12E_par"),
     set = Sys.getenv("GTAP12E_set"), format = "GTAPv7", year = 2017
   ),
-  # the GTAP-Power database (v12a Power), for the GTAP-EP model only
+  # the GTAP-Power database (v12b Power), for the GTAP-EP model only
   ep = list(
     dat = Sys.getenv("GTAP12P_dat"), par = Sys.getenv("GTAP12P_par"),
     set = Sys.getenv("GTAP12P_set"), format = "GTAPv7", year = 2017

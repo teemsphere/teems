@@ -320,7 +320,7 @@ test_that("GTAP-AEZ preparation on a synthetic layer", {
   expect_snapshot_error(.prepare_aez(i_data[names(i_data) != "LUSA"], call = NULL))
 })
 
-test_that("GTAP_convert GTAP-AEZ target (v12a AEZ, v7 format)", {
+test_that("GTAP_convert GTAP-AEZ target (v12b AEZ, v7 format)", {
   skip_if(!nzchar(Sys.getenv("GTAP12AEZ_dat")), "GTAP12AEZ_* inputs not set")
   aez <- GTAP_convert(
     Sys.getenv("GTAP12AEZ_dat"),
@@ -364,7 +364,7 @@ test_that("GTAP_convert GTAP-E and GTAP-EP targets reject a v6-format database",
   )))
 })
 
-test_that("GTAP_convert GTAP-E target (v12a E, v7 format)", {
+test_that("GTAP_convert GTAP-E target (v12b E, v7 format)", {
   skip_if(!nzchar(Sys.getenv("GTAP12E_dat")), "GTAP12E_* inputs not set")
   e <- GTAP_convert(
     Sys.getenv("GTAP12E_dat"),
@@ -388,7 +388,7 @@ test_that("GTAP_convert GTAP-E target (v12a E, v7 format)", {
   expect_true(inherits(e$set$TRBL, "set"))
 })
 
-test_that("GTAP_convert GTAP-EP target (v12a Power, v7 format)", {
+test_that("GTAP_convert GTAP-EP target (v12b Power, v7 format)", {
   skip_if(!nzchar(Sys.getenv("GTAP12P_dat")), "GTAP12P_* inputs not set")
   ep <- GTAP_convert(
     Sys.getenv("GTAP12P_dat"),
@@ -399,7 +399,7 @@ test_that("GTAP_convert GTAP-EP target (v12a Power, v7 format)", {
   md <- attr(ep$dat, "metadata")
   expect_true(isTRUE(md[["ep"]]))
   expect_null(md[["e"]])
-  expect_equal(md$full_database_version, "GTAPv12aPower")
+  expect_equal(md$full_database_version, "GTAPv12bPower")
   expect_equal(md$database_version, "GTAPv12")
   nests <- as.vector(outer(c("ELE", "ELY", "EGN", "EBL", "EPL"), c("F", "G", "I", "P"), paste0))
   expect_true(all(c("DCOM", "MCOM", "DELY", "EGY", "ENYP", "ENYG", "ENYI", "TOPP", nests) %in% names(ep$set)))

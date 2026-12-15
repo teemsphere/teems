@@ -462,11 +462,11 @@ test_that("ems_data prepares a GTAP-E database in place", {
   # to the fossil supply elasticity for coal, oil and gas mining, 1 for
   # the other fuels, weighted by value added and energy elsewhere
   efve <- e$EFVE
-  expect_equal(efve[ACTS == "gas" & REG == "chn", Value], 0.131541, tolerance = 1e-5)
-  expect_equal(efve[ACTS == "gas" & REG == "usa", Value], 1.504764, tolerance = 1e-5)
-  expect_equal(efve[ACTS == "coa" & REG == "usa", Value], 3.58521, tolerance = 1e-5)
+  expect_equal(efve[ACTS == "gas" & REG == "chn", Value], 0.125965, tolerance = 1e-5)
+  expect_equal(efve[ACTS == "gas" & REG == "usa", Value], 1.519539, tolerance = 1e-5)
+  expect_equal(efve[ACTS == "coa" & REG == "usa", Value], 3.745925, tolerance = 1e-5)
   expect_true(all(efve[ACTS %in% c("p_c", "gdt"), Value] == 1))
-  # gas/chn clears the 0.1 floor here (0.13), and no energy aggregate is
+  # gas/chn clears the 0.1 floor here (0.13 on 12b), and no energy aggregate is
   # made of placeholder members alone
   expect_equal(nrow(md$efve_overrides), 0L)
 })
@@ -500,23 +500,23 @@ test_that("ems_data prepares a GTAP-Power database in place", {
   expect_false("tnd" %in% ep$SUBP$TOPP)
   expect_true(all(ep$GSHR$Value == 1))
   # the power mapping renames the fuels: gas absorbs gdt and is
-  # recalibrated as mining, oil_pcts holds p_c alone and takes 1. Two
-  # results are overridden and recorded: peak load is solar alone in
-  # chn and usa on 12a Power and inherits the 1e-6 placeholder, so it
-  # takes 1 (row mixes in seven regions with gas and oil peak plants
-  # and keeps its weighted value); gas/chn has a 0.26 % resource rent,
-  # which puts the SPLY-calibrated value at 0.011, so it keeps the
-  # weighted member value
+  # recalibrated as mining, oil_pcts holds p_c alone and takes 1. One
+  # result is overridden and recorded: gas/chn has a small resource
+  # rent, which puts the SPLY-calibrated value at 0.010, so it keeps
+  # the weighted member value. Peak load mixes solar with gas and oil
+  # peak plants in every region on 12b Power, so no aggregate is made
+  # of placeholder members alone and it keeps its weighted value
   efve <- ep$EFVE
-  expect_equal(efve[ACTS == "gas" & REG == "usa", Value], 0.938472, tolerance = 1e-5)
+  expect_equal(efve[ACTS == "gas" & REG == "usa", Value], 0.945428, tolerance = 1e-5)
   expect_equal(efve[ACTS == "gas" & REG == "chn", Value], 1.182738, tolerance = 1e-5)
   expect_true(all(efve[ACTS == "oil_pcts", Value] == 1))
-  expect_true(all(efve[ACTS == "peakload" & REG != "row", Value] == 1))
-  expect_lt(efve[ACTS == "peakload" & REG == "row", Value], 0.02)
+  expect_equal(efve[ACTS == "peakload" & REG == "chn", Value], 0.615442, tolerance = 1e-5)
+  expect_equal(efve[ACTS == "peakload" & REG == "usa", Value], 0.710346, tolerance = 1e-5)
+  expect_equal(efve[ACTS == "peakload" & REG == "row", Value], 0.817105, tolerance = 1e-5)
   ov <- md$efve_overrides
   expect_equal(ov[rule == "supply", paste(ACTS, REG)], "gas chn")
-  expect_equal(ov[rule == "supply", from], 0.0105378, tolerance = 1e-4)
-  expect_setequal(ov[rule == "placeholder", paste(ACTS, REG)], c("peakload chn", "peakload usa"))
+  expect_equal(ov[rule == "supply", from], 0.0102935, tolerance = 1e-4)
+  expect_equal(nrow(ov[rule == "placeholder"]), 0L)
 })
 
 test_that("ems_data averages DPSM over the regions it aggregates", {
@@ -579,12 +579,12 @@ test_that("par_weights selects the share or value weights per parameter", {
   # weights keep wool from dominating the aggregate. Value weights are
   # FlexAgg's: world import totals, one value for every region
   livestock <- \(d, h, r = "chn") d[[h]][COMM == "livestock" & REG == r, Value]
-  expect_equal(livestock(share_data, "ESBM"), 3.010618, tolerance = 1e-5)
-  expect_equal(livestock(agg_data, "ESBM"), 3.980415, tolerance = 1e-5)
-  expect_equal(livestock(agg_data, "ESBM", "usa"), 3.980415, tolerance = 1e-5)
+  expect_equal(livestock(share_data, "ESBM"), 3.010707, tolerance = 1e-5)
+  expect_equal(livestock(agg_data, "ESBM"), 3.980610, tolerance = 1e-5)
+  expect_equal(livestock(agg_data, "ESBM", "usa"), 3.980610, tolerance = 1e-5)
   # ESBD pools one domestic/imported nest per agent
-  expect_equal(livestock(share_data, "ESBD"), 2.451707, tolerance = 1e-5)
-  expect_equal(livestock(agg_data, "ESBD"), 2.115725, tolerance = 1e-5)
+  expect_equal(livestock(share_data, "ESBD"), 2.451942, tolerance = 1e-5)
+  expect_equal(livestock(agg_data, "ESBD"), 2.118426, tolerance = 1e-5)
   expect_equal(mixed_data$ESBM, share_data$ESBM)
   expect_equal(mixed_data$ESBD, agg_data$ESBD)
   # the CDE parameters are value weighted under either method

@@ -1627,11 +1627,48 @@ test_that("a numeric replaces exactly the defining Formula's right-hand side", {
   expect_identical(model$tab[-.formula_lhs_rows(model, c("VPP", "UTILPRIV"))], base$tab[-.formula_lhs_rows(base, c("VPP", "UTILPRIV"))])
 })
 
-test_that("a numeric for a coefficient with more than one defining Formula aborts", {
+test_that("a value for a coefficient with several Formulas replaces all of them", {
   v7_dir <- file.path(write_dir, "v7")
   dir.create(v7_dir, recursive = TRUE, showWarnings = FALSE)
   v7 <- ems_example("GTAPv7", v7_dir)
-  expect_snapshot_error(ems_model(v7[["model_file"]], v7[["closure_file"]], IFC1 = 1))
+  base <- ems_model(v7[["model_file"]], v7[["closure_file"]])
+  expect_length(.formula_lhs_rows(base, "VXW"), 2L)
+
+  num <- ems_model(v7[["model_file"]], v7[["closure_file"]], VXW = 1.5)
+  expect_identical(num$tab[.formula_lhs_rows(num, "VXW")], "Formula (all,c,COMM)(all,r,REG) VXW(c,r) = 1.5;")
+  expect_identical(nrow(num), nrow(base) - 1L)
+
+  vxw <- expand.grid(COMMc = c("a", "b"), REGr = c("x", "y"), stringsAsFactors = FALSE)
+  vxw$Value <- 1
+  df <- ems_model(v7[["model_file"]], v7[["closure_file"]], VXW = vxw)
+  expect_length(.formula_lhs_rows(df, "VXW"), 0L)
+  expect_identical(df$tab[df$name %in% "VXW" & df$type %in% "Read"], "Read VXW from file GTAPDATA header \"VXW\";")
+  expect_identical(nrow(df), nrow(base) - 1L)
+  expect_identical(df$tab[-which(df$name %in% "VXW")], base$tab[-c(which(base$name %in% "VXW"), .formula_lhs_rows(base, "VXW"))])
+})
+
+test_that("a value for a coefficient read between its Formulas aborts", {
+  tab <- c(
+    "File DATA # data #;",
+    "Set S # elements # (e1, e2, e3);",
+    "Coefficient (all,i,S) A(i) # staged #;",
+    "Coefficient (all,i,S) B(i) # reads the first stage #;",
+    "Coefficient (all,i,S) C(i) # read #;",
+    "Read C from file DATA header \"C\";",
+    "Variable (all,i,S) x(i) # x #;",
+    "Variable (all,i,S) y(i) # y #;",
+    "Formula (all,i,S) A(i) = 1;",
+    "Formula (all,i,S) B(i) = 2 * A(i);",
+    "Formula (all,i,S) A(i) = A(i) + B(i);",
+    "Equation E_x (all,i,S) x(i) = A(i) * y(i);"
+  )
+  dir <- file.path(write_dir, "between")
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  tab_file <- file.path(dir, "between.tab")
+  cls_file <- file.path(dir, "between.cls")
+  writeLines(tab, tab_file)
+  writeLines(c("exogenous", "y", ";", "rest endogenous ;"), cls_file)
+  expect_snapshot_error(ems_model(tab_file, cls_file, A = 1))
 })
 
 test_that("equation IF and sum-condition indicators follow every Formula (GEMPACK manual 11.16.2)", {

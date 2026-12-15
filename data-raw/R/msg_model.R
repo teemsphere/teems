@@ -424,10 +424,10 @@ build_model_err <- function() {
     read_malformed = "{cli::qty(bad_reads)}Read statement{?s} not of the form {.code Read <coefficient> from file <file> header \"<header>\"}: {.val {bad_reads}}.",
     # test-ems_model.R: "a value for a coefficient that is neither read nor assigned aborts"
     invalid_mod = "{.arg {nme}} is neither read in nor assigned on the LHS of a formula in the model.",
-    # test-ems_model.R: "a numeric for a coefficient with more than one defining Formula aborts"
-    multi_formula = c(
-      "{.arg {nme}} is assigned by {n_formula} Formulas in the model; a direct value replaces exactly one defining Formula.",
-      "Supply the values as a {.code data.frame} instead, or edit the model file."
+    # test-ems_model.R: "a value for a coefficient read between its Formulas aborts"
+    formula_between = c(
+      "{.arg {nme}} is assigned by {n_formula} Formulas in the model and is read between the first and the last by: {.val {between}}.",
+      "A supplied value replaces every Formula that assigns {.arg {nme}}, which would change what {cli::qty(between)}{?that statement reads/those statements read}. Edit the model file instead."
     ),
     # test-ems_model.R: "invalid numeric to a formula"
     invalid_numeric = c("Directly assigned numeric values must be length 1.",

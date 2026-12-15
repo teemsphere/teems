@@ -299,8 +299,8 @@
       i Ranked set definition(s) for "REGUP" read as the base set; the ranking by "qgdp" is not preserved.
       i Ordering of report rows is left to the composed outputs.
 
-# a numeric for a coefficient with more than one defining Formula aborts
+# a value for a coefficient read between its Formulas aborts
 
-    x `IFC1` is assigned by 2 Formulas in the model; a direct value replaces exactly one defining Formula.
-    i Supply the values as a `data.frame` instead, or edit the model file.
+    x `A` is assigned by 2 Formulas in the model and is read between the first and the last by: "Formula (all,i,S) B(i) = 2 * A(i);".
+    i A supplied value replaces every Formula that assigns `A`, which would change what that statement reads. Edit the model file instead.
 

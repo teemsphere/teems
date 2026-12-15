@@ -17,6 +17,11 @@
                                 call) {
 
   nme <- attr(input, "name")
+  model <- .formula_collapse(
+    model = model,
+    nme = nme,
+    call = call
+  )
   r_idx <- .formula_lhs_rows(model, nme)
   purrr::pluck(model, "type", r_idx) <- "Read"
   purrr::pluck(model, "name", r_idx) <- nme
@@ -90,15 +95,27 @@
                                      model,
                                      call) {
   nme <- attr(input, "name")
+  n_formula <- length(.formula_lhs_rows(model, nme))
+  model <- .formula_collapse(
+    model = model,
+    nme = nme,
+    call = call
+  )
   r_idx <- .formula_lhs_rows(model, nme)
-  if (length(r_idx) %!=% 1L) {
-    n_formula <- length(r_idx)
-    .cli_action(model_err$multi_formula,
-      action = c("abort", "inform"),
-      call = call
-    )
-  }
   num_txt <- .tab_number(input)
+
+  if (n_formula > 1L) {
+    uniform <- .formula_uniform(
+      model = model,
+      nme = nme,
+      num_txt = num_txt
+    )
+    model$tab[r_idx] <- uniform$tab
+    model$comp1[r_idx] <- uniform$comp1
+    model$comp2[r_idx] <- num_txt
+    return(model)
+  }
+
   groups <- .parse_formula_header(model$tab[r_idx])$groups
   quantifiers <- if (length(groups) > 0L) {
     paste(groups, collapse = "")
